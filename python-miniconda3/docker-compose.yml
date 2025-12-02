@@ -1,0 +1,31 @@
+version: "3.9"
+
+name: python-conda-dev-environment
+
+services:
+
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        USERNAME: ${USERNAME}   # Defined in .env file ...
+        USER_UID: ${USER_UID}
+        USER_GID: ${USER_GID}
+#         PROJECT_NAME: ${PROJECT_NAME}
+    image: python-conda-dev   # ${PROJECT_NAME}-dev:${USERNAME}
+    container_name: python-conda-dev-ctr
+#    ports:
+#      - "8080:8080"
+#      - "8888:8888"
+    volumes:
+      - ${LOCAL_CODE_DIR}:/home/${USERNAME}/workspace # /${PROJECT_NAME}
+    working_dir: /home/${USERNAME}/workspace # /${PROJECT_NAME}
+    tty: true                     # Needed to keep the container running when it only has a shell (https://stackoverflow.com/questions/42593396/docker-compose-up-is-starting-the-container-and-immediately-stopping-them)
+#    stdin_open: true
+#     command: tail -f /dev/null   # keep container running
+#    environment:
+#      - PROJECT_NAME=${PROJECT_NAME}
+#    runtime: ${RUNTIME}   # enables GPU when set to nvidia
+
+ 
